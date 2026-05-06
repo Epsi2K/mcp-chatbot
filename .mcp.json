@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "acme-db": {
+      "command": "python",
+      "args": [
+        "c:\\Users\\pushk\\OneDrive\\Desktop\\MCP-chatbotV2\\mcp_server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

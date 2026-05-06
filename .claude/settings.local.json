@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(python main.py setup)",
+      "Bash(python main.py demo)",
+      "Bash(python -X utf8 main.py demo)",
+      "Bash(python -X utf8 main.py ingest)",
+      "Bash(pip show *)",
+      "mcp__acme-db__get_employees",
+      "Bash(python -X utf8 -c ' *)",
+      "Bash(python -X utf8 mcp_server.py)",
+      "Bash(python -X utf8 -c \"import mcp_server as s; sql = s._text_to_sql\\('who earns the most?'\\); print\\(repr\\(sql\\)\\)\")",
+      "PowerShell(cd \"c:\\\\Users\\\\pushk\\\\OneDrive\\\\Desktop\\\\MCP-chatbotV2\"; $env:PYTHONIOENCODING=\"utf-8\"; $result = python -c \"import mcp_server as s; sql = s._text_to_sql\\('who earns the most?'\\); print\\(repr\\(sql\\)\\)\"; Write-Output $result)",
+      "mcp__acme-db__sql_query",
+      "Bash(python -c \"import mcp_server; import json; s = mcp_server._get_system_stats\\(\\); print\\(json.dumps\\(s, indent=2\\)\\)\")"
+    ]
+  }
+}
