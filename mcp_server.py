@@ -384,5 +384,28 @@ def system_info() -> str:
     return "\n".join(lines)
 
 
+def ask_with_pathway(question: str) -> dict:
+    """
+    Same routing as ask() but returns {"answer": str, "pathway": "sql"|"rag"|"system"}.
+    Used by the FastAPI web server.
+    """
+    sql = _text_to_sql(question)
+
+    if sql == "SYSTEM":
+        stats = _get_system_stats()
+        return {"answer": _explain_rows(question, [stats]), "pathway": "system"}
+
+    if sql:
+        try:
+            rows = _run_query(sql)
+            answer = _explain_rows(question, rows) if rows else "(no results found)"
+            return {"answer": answer, "pathway": "sql"}
+        except Exception:
+            pass
+
+    import rag as _rag
+    return {"answer": _rag.answer(question), "pathway": "rag"}
+
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")

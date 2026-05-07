@@ -69,6 +69,6 @@ CREATE TABLE IF NOT EXISTS document_chunks (
     content      TEXT    NOT NULL,       -- human-readable text about a row
     source_table VARCHAR(60),            -- which table this came from
     source_id    INT,                    -- PK of the source row
-    embedding    FLOAT[] NOT NULL,       -- Gemini text-embedding-004 (768-dim)
+    embedding    FLOAT[] NOT NULL,       -- Gemini gemini-embedding-001 (3072-dim)
     created_at   TIMESTAMPTZ DEFAULT NOW()
 );

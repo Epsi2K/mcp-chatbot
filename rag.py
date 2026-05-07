@@ -42,7 +42,7 @@ DB_CONFIG = {
 }
 
 EMBED_MODEL   = "models/gemini-embedding-001"                          # 3072-dim
-CHAT_MODEL    = os.getenv("GEMINI_MODEL", "models/gemini-2.5-flash-lite")  # configurable via .env
+CHAT_MODEL    = os.getenv("GEMINI_MODEL")  # configurable via .env
 TOP_K         = 8     # number of chunks to retrieve
 EMBED_DIM     = 3072
 BATCH_SIZE    = 20    # embed this many texts per API call
